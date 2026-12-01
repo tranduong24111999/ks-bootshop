@@ -122,6 +122,15 @@ class ProductForm extends HTMLElement {
       }
     }
     if (soldOutBadge) soldOutBadge.hidden = !variant || variant.available
+    const usdReference = this.form.querySelector('[data-wes-usd-rate]')
+    if (usdReference) {
+      usdReference.hidden = !variant
+      if (variant) {
+        const krwPerUsd = Number(usdReference.dataset.wesUsdRate)
+        const usd = Math.round(variant.price / krwPerUsd) / 100
+        usdReference.querySelector('[data-wes-usd-amount]').textContent = '$' + usd.toFixed(2)
+      }
+    }
   }
 
   adjustButtons (variant = this.selectedVariant) {

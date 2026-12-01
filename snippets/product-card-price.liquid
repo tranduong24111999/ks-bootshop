@@ -10,6 +10,7 @@
 {% endcomment %}
 
 <p class="product-card-price product-price mb-4">
+  <span class="wes-display-krw">
   {% if product.compare_at_price > product.price %}
     <s class="product-card-price-compare">
       <span class="visually-hidden">
@@ -28,4 +29,6 @@
       {{ product.price | money_without_trailing_zeros }}
     </span>
   {% endif %}
+  </span>
+  {% render 'wes-usd-reference', price: product.price %}
 </p>

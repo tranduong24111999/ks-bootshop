@@ -41,7 +41,8 @@
   {% render 'wes-wishlist-button', product: product %}
   {% if animate_media %}<button type="button" data-card-motion-toggle hidden data-pause-label="{{ 'helios.product_motion_pause' | t | escape }}" data-resume-label="{{ 'helios.product_motion_resume' | t | escape }}" aria-label="{{ 'helios.product_motion_pause' | t | escape }}">Ⅱ</button>{% endif %}
   <a href="{{ product.url }}" class="helios-product-card__caption"><div class="helios-product-card__title-row"><h3>{{ product.title | escape }}</h3>{% if product.metafields.reviews.rating.value != blank %}<span class="helios-product-card__rating">{{ product.metafields.reviews.rating.value.rating }} <span aria-hidden="true">★</span></span>{% endif %}</div>
-    <div class="helios-product-card__price">{% if product.price_varies %}{{ 'wes_polish.from' | t }} {% endif %}{{ product.price | money_with_currency }}{% if product.compare_at_price > product.price %} <s>{{ product.compare_at_price | money_with_currency }}</s>{% endif %}</div>
+    <div class="helios-product-card__price wes-display-krw">{% if product.price_varies %}{{ 'wes_polish.from' | t }} {% endif %}{{ product.price | money_with_currency }}{% if product.compare_at_price > product.price %} <s>{{ product.compare_at_price | money_with_currency }}</s>{% endif %}</div>
+    {% render 'wes-usd-reference', price: product.price %}
   </a>
   {% render 'wes-card-cart', product: product %}
 </article>

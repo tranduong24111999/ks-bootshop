@@ -7,7 +7,7 @@
   <details class="wes-country-selector" data-helios-language>
     <summary aria-label="{{ current_country.name | escape }} | {{ current_country.currency.iso_code }} {{ current_country.currency.symbol }}" title="{{ current_country.name | escape }} | {{ current_country.currency.iso_code }} {{ current_country.currency.symbol }}">
       <span class="wes-country-selector__name">{{ current_country.name | escape }} |</span>
-      <span class="wes-country-selector__currency">{{ current_country.currency.iso_code }} <span class="wes-country-selector__symbol">{{ current_country.currency.symbol }}</span></span>
+      <span class="wes-country-selector__currency" data-wes-currency-label>{{ current_country.currency.iso_code }} <span class="wes-country-selector__symbol">{{ current_country.currency.symbol }}</span></span>
       <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4"/></svg>
     </summary>
     {% form 'localization', id: form_id, class: 'wes-country-selector__options' %}
@@ -17,6 +17,15 @@
           <span class="wes-country-selector__check" aria-hidden="true">{% if country.iso_code == current_country.iso_code %}✓{% endif %}</span><span class="wes-country-selector__label">{{ country.name | escape }}</span>
         </button>
       {% endfor %}
+      {% if cart.currency.iso_code == 'KRW' %}
+        <div class="wes-display-options" hidden>
+          <button type="button" data-wes-display="KRW" aria-pressed="true">KRW (₩)</button>
+          <button type="button" data-wes-display="USD" aria-pressed="false">USD ($)</button>
+        </div>
+        <p class="wes-currency-note">
+          {% if request.locale.iso_code == 'ko' %}USD 가격은 참고용이며, 결제는 KRW로 진행됩니다.{% else %}USD prices are estimates. You’ll be charged in KRW.{% endif %}
+        </p>
+      {% endif %}
     {% endform %}
   </details>
 {% endif %}

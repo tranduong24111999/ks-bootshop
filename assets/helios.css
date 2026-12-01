@@ -538,3 +538,48 @@
   z-index: 1;
   background-color: var(--bs-success);
 }
+
+.wes-usd-reference {
+  display: block;
+  margin-top: .25rem;
+  font-size: .8125rem;
+  font-weight: 400;
+}
+
+.wes-usd-reference[hidden] {
+  display: none;
+}
+
+.wes-usd-reference {
+  display: none;
+}
+
+html[data-wes-display="USD"] .wes-usd-reference:not([hidden]) {
+  display: block;
+}
+
+html[data-wes-display="USD"] :has(> .wes-usd-reference:not([hidden])) > .wes-display-krw {
+  display: none !important;
+}
+
+.wes-display-options {
+  border-top: 1px solid #ddd;
+}
+
+.wes-display-options button[aria-pressed="true"] {
+  font-weight: 700;
+}
+
+.wes-display-options button[aria-pressed="true"]::before {
+  content: "✓";
+}
+
+.wes-currency-note {
+  margin: 0;
+  padding: 8px 14px;
+  font-size: 12px;
+}
+
+html[data-wes-display="USD"] .product-price:has(> .wes-usd-reference:not([hidden])) .wes-product-price-row > :is(.product-price-compare, .product-price-final) {
+  display: none;
+}

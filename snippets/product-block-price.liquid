@@ -9,7 +9,7 @@
   class="product-price {{ block.settings.font_size }} {{ pt }} {{ pb }}"
   {{ block.shopify_attributes }}>
 
-  <div class="d-flex align-items-center">
+  <div class="d-flex align-items-center wes-product-price-row">
 
     <s 
       class="product-price-compare" 
@@ -50,6 +50,7 @@
     </span>    
   </div>
       
+  {% render 'wes-usd-reference', price: current_variant.price, live: true %}
 </div>
 
 {{ form | payment_terms }}

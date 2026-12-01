@@ -1,0 +1,14 @@
+{% liquid
+  assign krw_per_usd = settings.wes_krw_per_usd | default: '1330.89' | plus: 0.0
+%}
+{% if cart.currency.iso_code == 'KRW' and price != blank and krw_per_usd > 0 %}
+  {% liquid
+    assign usd_cents = price | divided_by: krw_per_usd | round
+    assign usd_whole = usd_cents | divided_by: 100
+    assign usd_fraction = usd_cents | modulo: 100
+  %}
+  <span class="wes-usd-reference" data-wes-usd-rate="{{ krw_per_usd }}" {% if live %}aria-live="polite"{% endif %}>
+    ≈ USD <span data-wes-usd-amount>${{ usd_whole }}.{% if usd_fraction < 10 %}0{% endif %}{{ usd_fraction }}</span>
+    {% if request.locale.iso_code == 'ko' %} · 참고용 · 결제는 KRW{% else %} · estimate · charged in KRW{% endif %}
+  </span>
+{% endif %}
