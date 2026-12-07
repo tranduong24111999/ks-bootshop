@@ -54,6 +54,8 @@
       "type": "helios-products",
       "settings": {
         "heading": "CHẾ TÁC NỔI BẬT",
+        "collection": "가방-bags",
+        "limit": 8,
         "pinned_products": [
           "bouche-white-gold-edition-ring",
           "vintage-blue-sunburst-gold-clover-station-bracelet",
@@ -61,11 +63,9 @@
           "데일리-토트백-스카이-블루",
           "미니-데이지-펜던트-목걸이",
           "vintage-black-pave-silver-clover-station-bracelet",
-          "full-pave-circle-screw-necklace",
-          "보스턴-토트백-모카-브라운"
-        ],
-        "collection": "가방-bags",
-        "limit": 8
+          "wes-freed-모비우스-트위스트-뱅글-실버-925",
+          "wes-freed-ocean-wave-bracelet"
+        ]
       }
     },
     "helios_collections": {
@@ -85,7 +85,7 @@
           "type": "collection",
           "settings": {
             "title": "NHẪN BẠC NAM",
-            "collection": "rings",
+            "collection": "",
             "query": "nhẫn",
             "image": "shopify://shop_images/FDown.vn_Instagram_Video_Downloader_00bb.jpg",
             "artwork": "2"
@@ -95,7 +95,7 @@
           "type": "collection",
           "settings": {
             "title": "MẶT DÂY CHUYỀN BẠC",
-            "collection": "necklaces",
+            "collection": "",
             "query": "mặt dây chuyền",
             "image": "shopify://shop_images/FDown.vn_Instagram_Video_Downloader_bdbd.jpg",
             "artwork": "3"
@@ -107,8 +107,8 @@
             "title": "ALL BAGS",
             "collection": "가방-bags",
             "query": "",
-            "image": "shopify://shop_images/116_c78ed8fa-acc7-44f6-9db3-c1aa4373a230.jpg",
-            "artwork": "4"
+            "artwork": "4",
+            "image": "shopify://shop_images/116_c78ed8fa-acc7-44f6-9db3-c1aa4373a230.jpg"
           }
         },
         "category_6": {
@@ -125,7 +125,7 @@
           "type": "collection",
           "settings": {
             "title": "VÒNG TAY BẠC",
-            "collection": "bracelets",
+            "collection": "",
             "query": "vòng tay",
             "image": "shopify://shop_images/FDown.vn_Instagram_Video_Downloader_5521.jpg",
             "artwork": "5"
